@@ -57,9 +57,16 @@ ifeq ($(CONFIG_SUPPORT_OPENWRT),y)
 ccflags-y += -DCONFIG_SUPPORT_OPENWRT
 endif
 
+ifeq ($(srctree),)
+    srctree := $(PWD)/kernel-5.15
+endif
+
 ifndef TOP
     TOP := $(srctree)/..
 endif
+
+src := $(TOP)/vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m
+
 $(info os option: $(os))
 
 # script for check the kernel version condition
@@ -1305,6 +1312,7 @@ else
     ccflags-y += -DCFG_MTK_WIFI_AER_L05_RESET=0
 endif
 
+MODULE_NAME := wlan_drv_gen4m_$(WLAN_CHIP_ID)
 ifeq ($(MODULE_NAME),)
 MODULE_NAME := wlan_$(shell echo $(strip $(WLAN_CHIP_ID)) | tr A-Z a-z)_$(CONFIG_MTK_COMBO_WIFI_HIF)
 endif
@@ -1976,3 +1984,17 @@ ifeq ($(WMT_SUPPORT), y)
 else
     ccflags-y += -Wframe-larger-than=2048
 endif
+
+
+extra_symbols := $(abspath $(O)/../vendor/mediatek/kernel_modules/connectivity/conninfra/Module.symvers)
+extra_symbols += $(abspath $(O)/../vendor/mediatek/kernel_modules/connectivity/connfem/Module.symvers)
+extra_symbols += $(abspath $(O)/../vendor/mediatek/kernel_modules/connectivity/wlan/adaptor/Module.symvers)
+
+all:
+	$(MAKE) -C $(KERNEL_SRC) M=$(M) modules $(KBUILD_OPTIONS) KBUILD_EXTRA_SYMBOLS="$(extra_symbols)"
+
+modules_install:
+	$(MAKE) M=$(M) -C $(KERNEL_SRC) modules_install
+
+clean:
+	$(MAKE) -C $(KERNEL_SRC) M=$(M) clean
