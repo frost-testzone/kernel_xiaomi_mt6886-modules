@@ -1963,7 +1963,7 @@ endif
 
 extra_symbols += $(abspath $(O)/../mt6886-modules/connectivity/connfem/Module.symvers)
 extra_symbols += $(abspath $(O)/../mt6886-modules/connectivity/conninfra/Module.symvers)
-extra_symbols += $(abspath $(O)/../mt6886-modules/connectivity/wlan/adaptor/Module.symvers)
+extra_symbols += $(abspath $(O)/../mt6886-modules/connectivity/wlan/adaptor/build/connac2x/Module.symvers)
 
 all:
 	$(MAKE) -C $(KERNEL_SRC) M=$(M) modules $(KBUILD_OPTIONS) KBUILD_EXTRA_SYMBOLS="$(extra_symbols)"
