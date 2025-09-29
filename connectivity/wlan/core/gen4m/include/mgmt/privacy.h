@@ -129,7 +129,7 @@
 
 #define WTBL_ALLOC_FAIL                 WTBL_RESERVED_ENTRY
 #define WTBL_DEFAULT_ENTRY              0
-
+#define DUMP_WTBL_BUF_SIZE              1500
 /*******************************************************************************
  *                         D A T A   T Y P E S
  *******************************************************************************
@@ -305,6 +305,9 @@ enum ENUM_EAPOL_KEY_TYPE_T secGetEapolKeyType(
 void secHandleNoWtbl(struct ADAPTER *prAdapter,
 	struct SW_RFB *prSwRfb);
 
+void secCheckRxEapolPacketEncryption(struct ADAPTER *prAdapter,
+	struct SW_RFB *prRetSwRfb,
+	struct STA_RECORD *prStaRec);
 /*******************************************************************************
  *                              F U N C T I O N S
  *******************************************************************************
