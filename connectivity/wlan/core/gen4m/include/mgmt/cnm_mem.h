@@ -684,6 +684,8 @@ struct STA_RECORD {
 	/* When the STA is connected or TX key is ready */
 	u_int8_t fgIsTxAllowed;
 
+	enum ENUM_TXALLOW_REASON fgtxAllowReason;
+
 	/* Per-STA Queues: [0] AC0, [1] AC1, [2] AC2, [3] AC3 */
 	struct QUE arTxQueue[NUM_OF_PER_STA_TX_QUEUES];
 
@@ -736,6 +738,8 @@ struct STA_RECORD {
 
 	struct PARAM_KEY rTdlsKeyTemp;	/* temp to queue the key information */
 	uint8_t ucTdlsIndex;
+	u_int8_t fgTdlsIsNeedWaitTeardownTxDone;
+	u_int8_t fgTdlsIsNeedDisableLink;
 #endif	/* CFG_SUPPORT_TDLS */
 #if CFG_SUPPORT_TX_BF
 	struct TXBF_PFMU_STA_INFO rTxBfPfmuStaInfo;
@@ -854,8 +858,8 @@ struct STA_RECORD {
 	struct LINK rMscsMonitorList;
 	struct LINK rMscsTcpMonitorList;
 	u_int8_t ucGcCsaSupported;
-
 	u_int8_t fgEcsaCapable;
+	u_int8_t fgIsEapEncrypt;
 };
 
 #if (CFG_SUPPORT_802_11BE_MLO == 1)
