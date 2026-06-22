@@ -674,8 +674,6 @@ struct kbase_devfreq_queue_info {
  *                      Used to ensure that pages of allocation are accounted
  *                      only once for the process, even if the allocation gets
  *                      imported multiple times for the process.
- * @kobj:               Links to the per-process sysfs node
- *                      &kbase_device.proc_sysfs_node.
  */
 struct kbase_process {
 	pid_t tgid;
@@ -685,8 +683,6 @@ struct kbase_process {
 
 	struct rb_node kprcs_node;
 	struct rb_root dma_buf_root;
-
-	struct kobject kobj;
 };
 
 /**
@@ -1004,7 +1000,6 @@ struct kbase_process {
  * @pcm_dev:                The priority control manager device.
  * @oom_notifier_block:     notifier_block containing kernel-registered out-of-
  *                          memory handler.
- * @proc_sysfs_node:        Sysfs directory node to store per-process stats.
  * @mmu_as_inactive_wait_time_ms: Maximum waiting time in ms for the completion of
  *                          a MMU operation
  */
@@ -1303,7 +1298,6 @@ struct kbase_device {
   #if IS_ENABLED(CONFIG_MALI_MTK_MEM_ALLOCATE_POLICY)
 	unsigned int mem_allocate_policy;
 #endif /* CONFIG_MALI_MTK_MEM_ALLOCATE_POLICY */
-	struct kobject *proc_sysfs_node;
 };
 
 /**
